@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
+import AiAgentWidget from "@/components/AiAgentWidget";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -13,6 +14,10 @@ export const metadata: Metadata = {
   title: "Sundog Education | Master AI, Machine Learning & Big Data",
   description:
     "Hands-on online courses in Artificial Intelligence, Machine Learning, Data Science, Big Data, and Cloud Certifications by Frank Kane.",
+  icons: {
+    icon: "/favicon.jpg",
+    apple: "/favicon.jpg",
+  },
 };
 
 export default function RootLayout({
@@ -26,6 +31,7 @@ export default function RootLayout({
         <SmoothScroll />
         <CustomCursor />
         {children}
+        <AiAgentWidget />
       </body>
     </html>
   );

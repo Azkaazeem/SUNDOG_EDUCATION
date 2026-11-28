@@ -126,7 +126,7 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         style={{ opacity: 0, willChange: "transform" }}
-        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2.5 w-2.5 rounded-full bg-[#8B1E24] shadow-sm"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full border border-white bg-[#8B1E24] shadow-sm"
       />
     </>
   );

@@ -432,32 +432,34 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-
-        {/* Overlapping 5-Feature Strip */}
-        <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:grid-cols-5">
-            {[
-              { icon: BookOpen, label: "Hands-On Labs" },
-              { icon: Award, label: "Ex-Amazon Faculty" },
-              { icon: Globe, label: "1M+ Global Learners" },
-              { icon: ShieldCheck, label: "Lifetime Access" },
-              { icon: Cpu, label: "Modern AI Stack" },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="feature-strip-item flex flex-col items-center text-center gap-2 group"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-[#8B1E24] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-                  <item.icon className="h-5 w-5" />
-                </div>
-                <span className="text-xs font-bold text-slate-700">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
+
+      {/* Overlapping 5-Feature Strip (Half on Hero, Half on Page) */}
+      <div className="relative z-10 mx-auto -mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:grid-cols-5">
+          {[
+            { icon: BookOpen, label: "Hands-On Labs" },
+            { icon: Award, label: "Ex-Amazon Faculty" },
+            { icon: Globe, label: "1M+ Global Learners" },
+            { icon: ShieldCheck, label: "Lifetime Access" },
+            { icon: Cpu, label: "Modern AI Stack" },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className={`feature-strip-item flex flex-col items-center text-center gap-2 group ${
+                idx === 4 ? "col-span-2 sm:col-span-1" : ""
+              }`}
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-[#8B1E24] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <item.icon className="h-5 w-5" />
+              </div>
+              <span className="text-xs font-bold text-slate-700">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Brief About Preview -> Links to /about */}
       <section className="reveal-on-scroll mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -692,16 +694,17 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] lg:grid lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:pb-0">
           {SKILL_TRACKS.map((track, idx) => (
             <Link
               key={idx}
               href="/tracks"
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="snap-start shrink-0 w-[64%] sm:w-[40%] lg:w-auto group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
               <div className="relative h-28 overflow-hidden bg-slate-900">
                 <img
                   src={track.img}
+                  referrerPolicy="no-referrer"
                   onError={(e) => {
                     e.currentTarget.src = FALLBACK_IMG;
                   }}
